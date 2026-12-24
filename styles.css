@@ -165,3 +165,58 @@ h1, h2 { font-weight: 700; letter-spacing: 0; text-transform: uppercase; } /* ta
 @media (max-width: 420px) { .logo span { letter-spacing: 0.08em; font-size: 0.6rem; white-space: nowrap; } .site-header .btn { padding: 10px 14px; font-size: 0.85rem; } } /* fit the shop name and the call button side by side on small phones */
 .hero-img { object-position: 15% center; } /* slide the pizza right so the headline sits more on the dark board than the bright cheese */
 .hero-shade { background: linear-gradient(90deg, rgba(20, 18, 18, 0.95) 0%, rgba(20, 18, 18, 0.82) 52%, rgba(20, 18, 18, 0.25) 85%), linear-gradient(0deg, rgba(20, 18, 18, 0.95) 0%, rgba(20, 18, 18, 0) 55%); } /* a deeper shade behind the text, since the cheese and tablecloth are bright */
+
+/* ===== J&F's own look: a neon sign in the window, a lit menu board over the counter ===== */
+.jf { --night: #15100E; --neon-red: #FF4D3D; --neon-green: #3DFF8C; --board: #FFFCF2; --sauce: #C2261C; --tile: #F4EFE6; background: var(--tile); } /* late-night dark, two neon colors, a glowing white board */
+.jf h1, .jf h2 { letter-spacing: 0; text-transform: uppercase; } /* tall Oswald capitals, like a menu board */
+.jf .hero-shade { background: linear-gradient(90deg, rgba(21, 16, 14, 0.92) 0%, rgba(21, 16, 14, 0.55) 45%, rgba(21, 16, 14, 0.05) 75%), linear-gradient(0deg, rgba(21, 16, 14, 0.95) 0%, rgba(21, 16, 14, 0) 55%); } /* night shade */
+.jf .hero h1 { text-shadow: 0 0 18px rgba(255, 77, 61, 0.45); } /* a faint red glow behind the headline, like neon light on a window */
+.jf .site-header, .jf .visit { background-color: var(--night); } /* night header and visit band */
+.jf .flag-stripe { height: 6px; background: linear-gradient(90deg, var(--neon-green) 0 33%, #fff 33% 67%, var(--neon-red) 67%); box-shadow: 0 0 12px rgba(61, 255, 140, 0.5), 0 0 12px rgba(255, 77, 61, 0.5); } /* a glowing neon tube in green, white and red */
+.jf h2 { color: var(--night); } /* dark headings on light bands */
+.jf .visit h2 { color: #fff; } /* white on the dark visit band */
+.jf .eyebrow, .jf .fact-label { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--sauce); } /* plain red labels */
+.jf .eyebrow-light { color: var(--neon-green); } /* green labels on dark */
+.jf .logo span { color: var(--neon-red); } /* red line under the name */
+
+/* The neon sign */
+.jf .neon { font-family: 'Monoton', cursive; font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; margin: 0 0 20px; color: #FFE3DF; text-shadow: 0 0 4px #fff, 0 0 12px var(--neon-red), 0 0 28px var(--neon-red), 0 0 54px var(--neon-red); } /* hot white core with a red glow around it */
+
+/* The menu is a backlit board hanging over the counter */
+.jf .prices { background-color: var(--night); } /* the dark shop at night */
+.jf .price-list { background: var(--board); border-radius: 6px; padding: 10px 28px; margin-top: 24px; box-shadow: 0 0 0 10px #2B2523, 0 0 40px rgba(255, 252, 242, 0.35); } /* glowing white panel in a dark frame */
+.jf .price-list li { border-bottom: 2px solid #E8E0D2; } /* light rules between items */
+.jf .price-list li:last-child { border-bottom: 0; } /* no rule under the last one */
+.jf .price-list .name { font-family: var(--head); font-weight: 700; text-transform: uppercase; font-size: 1.4rem; letter-spacing: 0.02em; color: var(--sauce); } /* red menu-board letters */
+.jf .svc-desc { color: #4B3F3A; } /* dark text on the board */
+.jf .prices .price-note { color: #E8DFD8; } /* light note under the board */
+.jf .cut-img { border-radius: 6px; box-shadow: 0 0 0 10px #2B2523, 0 0 40px rgba(255, 77, 61, 0.3); } /* framed photo with a red glow */
+
+/* Tiled panels, red buttons */
+.jf .service-card, .jf .fact, .jf .steps li, .jf .review { border: 0; box-shadow: none; border-radius: 8px; } /* plain panels */
+.jf .service-card { background: #fff; border-bottom: 5px solid var(--sauce); } /* red bottom edge */
+.jf .service-card:hover { transform: none; } /* no hover lift */
+.jf .btn-primary { background: var(--sauce); box-shadow: none; } /* sauce-red button */
+.jf .btn-primary:hover { background: #9A1C14; } /* darker on hover */
+.jf .steps li::before { background: var(--sauce); } /* red number disc */
+.jf .review::before { color: #D9961C; } /* gold stars */
+.jf .text-link { color: var(--sauce); } /* red links */
+.jf .phone { color: var(--neon-green); text-shadow: 0 0 10px rgba(61, 255, 140, 0.5); } /* glowing green phone number */
+.jf .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.jf .link-row .text-link { margin-top: 0; } /* the row holds the space above */
+@media (prefers-reduced-motion: no-preference) {
+  .jf .neon { animation: jf-flicker 6s infinite; } /* the sign flickers once in a while */
+  @keyframes jf-flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: 0.55; } 94% { opacity: 1; } 96% { opacity: 0.7; } } /* two quick dips, then steady */
+}
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .jf .action-bar { display: grid; grid-template-columns: 1.4fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; } /* two buttons pinned to the bottom */
+  .jf .action-bar a { padding: 16px 6px; text-align: center; font-weight: 700; text-decoration: none; color: #fff; background: var(--night); } /* dark Directions */
+  .jf .action-bar .action-main { background: var(--sauce); } /* red Call button */
+  .jf { padding-bottom: 60px; } /* room so the bar never covers the footer */
+  .jf .hero .btn-row { display: none; } /* the bottom bar already has these */
+  .jf .price-list { padding: 6px 18px; } /* tighter board on phones */
+}
+.jf .prices h2 { color: #fff; } /* white heading on the dark shop band */

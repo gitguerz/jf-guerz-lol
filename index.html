@@ -20,12 +20,30 @@
   <!-- Opens the connection to Google Fonts early so fonts load faster -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Same, for the server that sends the font files -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&family=Oswald:wght@600;700&family=Inter:wght@400;600;700&display=swap">
   <!-- Loads two fonts: Oswald for headings, Inter for body text -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <!-- Loads all the site's styles from one shared file -->
+  <!-- The block below is business info written for Google, not for people: it helps the pizzeria show up in Maps and search once this is its real site. Values come from its Google listing. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "J&F Pizzeria",
+    "telephone": "+1-845-565-3430",
+    "address": { "@type": "PostalAddress", "streetAddress": "474 Broadway", "addressLocality": "Newburgh", "addressRegion": "NY", "postalCode": "12550", "addressCountry": "US" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 41.5015439, "longitude": -74.0296047 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "11:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "11:00", "closes": "23:00" }
+    ],
+    "servesCuisine": ["Pizza", "Italian"],
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": 4.1, "reviewCount": 277 }
+  }
+  </script>
+  <!-- End of the business info for Google -->
 </head>
-<body>
+<body class="jf">
   <!-- Body holds everything people see -->
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -140,6 +158,8 @@
         <!-- Two columns: services and a photo -->
         <div class="prices-text">
           <!-- Left column -->
+          <p class="neon" aria-hidden="true">Pizza</p>
+          <!-- A neon sign, just decoration, so screen readers skip it -->
           <p class="eyebrow eyebrow-light">Menu</p>
           <!-- Small label -->
           <h2 id="services-title">The menu.</h2>
@@ -219,8 +239,13 @@
             <!-- Where the quote came from -->
           </figure>
         </div>
-        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=J%26F+Pizzeria+474+Broadway+Newburgh+NY">Read all reviews on Google</a>
-        <!-- Link to the full list of reviews -->
+        <div class="link-row">
+          <!-- Two review links side by side -->
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=J%26F+Pizzeria+474+Broadway+Newburgh+NY">Read all reviews on Google</a>
+          <!-- Link to the full list of reviews -->
+          <a class="text-link" href="https://search.google.com/local/writereview?placeid=ChIJVaEuZwcy3YkRVKmH9Ty9Oq0">Leave a review</a>
+          <!-- Opens Google's write-a-review box for the pizzeria -->
+        </div>
       </div>
     </section>
 
@@ -235,6 +260,8 @@
           <h2 id="visit-title">Come hungry.</h2>
           <!-- Section heading -->
           <address>474 Broadway<br>Newburgh, NY 12550</address>
+          <!-- Street address -->
+          <p>Easy to reach from New Windsor, Balmville and the Newburgh waterfront.</p>
           <!-- Street address -->
           <p><a class="phone" href="tel:+18455653430">845-565-3430</a></p>
           <!-- Phone number that starts a call -->
@@ -266,6 +293,14 @@
       </div>
     </section>
   </main>
+
+  <nav class="action-bar" aria-label="Quick actions">
+    <!-- Bar pinned to the bottom of phone screens -->
+    <a class="action-main" href="tel:+18455653430">Call to order</a>
+    <!-- Starts a phone call -->
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=474+Broadway+Newburgh+NY+12550">Directions</a>
+    <!-- Opens directions in Maps -->
+  </nav>
 
   <footer class="site-footer wrap">
     <!-- Small print at the bottom -->
