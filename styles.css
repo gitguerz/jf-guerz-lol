@@ -1041,3 +1041,5 @@ body.motion-paused [data-reveal] { transition: none !important; }
     clip-path: none !important;
   }
 }
+
+.eyebrow-amber { color: var(--amber); } /* amber eyebrow line under the hero (was an inline style) */
